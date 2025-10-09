@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Kusina ni Katya - Home</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #f8f8f8;
+                color: #333;
+            }
+
+            /* Banner / Header */
+            .banner {
+                background: url("assets/images/bg.jpg") no-repeat center center;
+                background-size: cover;
+                width: 100%;
+                border-bottom: 1px solid #ddd;
+            }
+            .banner-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 40px;
+                max-width: 1200px;
+                margin: auto;
+            }
+            .banner-header .logo {
+                height: 60px;
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+            .nav-links a {
+                color: black;
+                text-decoration: none;
+                font-weight: bold;
+                font-size: 16px;
+                transition: color 0.2s ease;
+            }
+            .nav-links a:hover {
+                color: #d35400;
+            }
+            .nav-icon {
+                height: 30px;
+                cursor: pointer;
+            }
+            .profile-pic {
+                height: 35px;
+                width: 35px;
+                border-radius: 50%;
+                cursor: pointer;
+                object-fit: cover;
+            }
+
+            /* Hero Section */
+            .hero {
+                text-align: center;
+                padding: 60px 20px;
+                background: url("assets/images/welcomebg.jpg") no-repeat center
+                    center;
+                background-size: cover;
+                color: white;
+                position: relative;
+            }
+            .hero::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 0;
+            }
+            .hero-content {
+                position: relative;
+                z-index: 1;
+            }
+            .hero h1 {
+                font-size: 40px;
+                margin-bottom: 20px;
+            }
+            .order-btn {
+                background: #d35400;
+                color: white;
+                padding: 15px 30px;
+                font-size: 20px;
+                font-weight: bold;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background 0.3s ease;
+            }
+            .order-btn:hover {
+                background: #e67e22;
+            }
+
+            /* Sections */
+            section {
+                padding: 20px 80px;
+                text-align: center;
+            }
+            h2 {
+                color: #d35400;
+                margin-bottom: 20px;
+            }
+            .meals {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            .meal-card {
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+                transition: transform 0.2s ease;
+            }
+            .meal-card img {
+                width: 100%;
+                height: 150px;
+                object-fit: cover;
+            }
+            .meal-card h3 {
+                margin: 10px 0;
+            }
+            .meal-card p {
+                padding: 0 10px 15px;
+                font-size: 14px;
+                color: #555;
+            }
+            .meal-card:hover {
+                transform: scale(1.03);
+            }
+
+            /* User dropdown */
+            .dropdown {
+                position: relative;
+                display: inline-block;
+            }
+            .dropdown-content {
+                display: none;
+                position: absolute;
+                right: 0;
+                background-color: white;
+                min-width: 150px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                border-radius: 6px;
+                z-index: 10;
+            }
+            .dropdown-content a {
+                color: black;
+                padding: 10px;
+                text-decoration: none;
+                display: block;
+                font-size: 14px;
+            }
+            .dropdown-content a:hover {
+                background-color: #f2f2f2;
+            }
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Banner / Header -->
+        <div class="banner">
+            <div class="banner-header">
+                <img
+                    src="assets/images/logo.png"
+                    alt="Kusina ni Katya Logo"
+                    class="logo"
+                />
+                <div class="nav-links">
+                    <div id="time-status"></div>
+                    <a href="#menu">Menu</a>
+                    <a href="contact.html">Contact Us</a>
+                    <img
+                        src="assets/images/cart.png"
+                        alt="Cart"
+                        class="nav-icon"
+                    />
+                    <!-- ✅ Profile with dropdown -->
+                    <div class="dropdown">
+                        <img
+                            id="user-pic"
+                            src="assets/images/profile.png"
+                            alt="Profile"
+                            class="profile-pic"
+                        />
+                        <div class="dropdown-content">
+                            <span
+                                style="
+                                    display: block;
+                                    padding: 10px;
+                                    font-size: 14px;
+                                "
+                                id="user-name"
+                            ></span>
+                            <a href="#" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1 id="welcome-text">Welcome to Kusina ni Katya</h1>
+                <button class="order-btn" onclick="location.href='#menu'">
+                    Order Now
+                </button>
+            </div>
+        </div>
+
+        <!-- Featured Meals -->
+        <section id="featured">
+            <h2>Featured Meals</h2>
+            <div class="meals">
+                <div class="meal-card">
+                    <img src="assets/images/adobo.jpg" alt="Pork Adobo" />
+                    <h3>Pork Adobo</h3>
+                    <p>Classic Filipino soy-vinegar braised pork.</p>
+                </div>
+                <div class="meal-card">
+                    <img src="assets/images/tapsilog.jpg" alt="Tapsilog" />
+                    <h3>Tapsilog</h3>
+                    <p>Beef tapa, garlic rice, and sunny-side egg.</p>
+                </div>
+                <div class="meal-card">
+                    <img src="assets/images/sinigang.jpg" alt="Sinigang" />
+                    <h3>Sinigang</h3>
+                    <p>Savory-sour tamarind soup with pork and veggies.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Specials -->
+        <section id="specials">
+            <h2>Daily Specials</h2>
+            <div class="meals">
+                <div class="meal-card">
+                    <img src="assets/images/menudo.jpg" alt="Menudo" />
+                    <h3>Menudo</h3>
+                    <p>Rich tomato stew with pork and liver.</p>
+                </div>
+                <div class="meal-card">
+                    <img
+                        src="assets/images/bangussardines.jpg"
+                        alt="Sardinas na Bangus"
+                    />
+                    <h3>Sardinas na Bangus</h3>
+                    <p>Slow cooked bangus sardines in tomato sauce and oil.</p>
+                </div>
+                <div class="meal-card">
+                    <img src="assets/images/pinakbet.jpg" alt="Pinakbet" />
+                    <h3>Pinakbet</h3>
+                    <p>Healthy vegetable stew with bagoong.</p>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            // ✅ Load logged-in user
+
+            const user = JSON.parse(localStorage.getItem("user"));
+
+            if (user) {
+                document.getElementById("user-name").innerText = user.name;
+
+                document.getElementById("user-pic").src =
+                    user.picture || "assets/images/profile.png";
+
+                document.getElementById("welcome-text").innerText =
+                    "Welcome, " + user.name;
+            } else {
+                // redirect to login if not logged in
+
+                window.location.href = "login.html";
+            }
+
+            // ✅ Logout
+
+            function logout() {
+                localStorage.removeItem("user");
+
+                window.location.href = "login.html";
+            }
+
+            // Time and store status
+
+            function updateTimeStatus() {
+                const now = new Date();
+                const hours = now.getHours();
+                const minutes = now.getMinutes();
+                const day = now.getDay(); // 0 = Sunday, 6 = Saturday
+
+                const formatTime = (h, m) => {
+                    const ampm = h >= 12 ? "PM" : "AM";
+                    h = h % 12;
+                    h = h ? h : 12; // the hour '0' should be '12'
+                    m = m < 10 ? "0" + m : m;
+                    return h + ":" + m + " " + ampm;
+                };
+
+                const isOpen = day >= 1 && day <= 6 && hours >= 7 && hours < 15;
+                const status = isOpen ? "We're open" : "We're closed";
+                const orderBtn = document.querySelector(".order-btn");
+
+                document.getElementById("time-status").innerHTML = `
+                    <span style="font-size: 16px; font-weight: bold;">${formatTime(hours, minutes)}</span>
+                    <span style="font-size: 14px; margin-left: 10px;">${status}</span>
+                `;
+
+                if (isOpen) {
+                    orderBtn.disabled = false;
+                    orderBtn.innerText = "Order Now";
+                    orderBtn.title = "";
+                } else {
+                    orderBtn.disabled = true;
+                    orderBtn.innerText = "We're Closed";
+                    orderBtn.title =
+                        "We are open Monday-Saturday from 7am to 3pm.";
+                    orderBtn.style.background = "#808080";
+                }
+            }
+
+            setInterval(updateTimeStatus, 1000);
+
+            updateTimeStatus();
+        </script>
+    </body>
+</html>
